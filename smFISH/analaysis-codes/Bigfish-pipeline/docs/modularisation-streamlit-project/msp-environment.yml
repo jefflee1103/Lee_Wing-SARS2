@@ -1,0 +1,41 @@
+# Development environment for the modularised pipeline (MSP).
+# Set up (from the repository root):  conda env create -f docs/modularisation-streamlit-project/msp-environment.yml
+# Use:                                conda activate bigfish-msp
+# Versions are those first built on macOS (Apple silicon); see msp-devlog.md.
+name: bigfish-msp
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - numpy=2.5.5
+  - scipy=1.18.1
+  - scikit-image=0.26.0  # keep below 0.27
+  - scikit-learn=1.9.1
+  - matplotlib=3.11.2
+  - pandas=3.1.1  # stays only if big-fish's tests pass with pandas 3
+  - tifffile=2026.11.16
+  - pyyaml=6.0.3
+  - tqdm=4.70.1
+  - pytorch=2.14.1  # from conda-forge, so that conda picks the Apple GPU, CUDA or CPU build
+  - zeroc-ice=3.6.5
+  - omero-py=5.22.1
+  - pydantic=2.14.4
+  - plotly=7.1.0
+  - psutil=7.2.2  # free memory, for the number of workers
+  - tk=8.6.13
+  - jupyterlab=4.6.6
+  - ipykernel=7.4.0
+  - nbclient=0.11.0  # the tests run the Optimise notebook with these two
+  - nbformat=5.11.1
+  - streamlit=1.67.0  # the app
+  - pytest=9.2.0
+  - pytest-xdist=3.8.0  # runs the tests in parallel: python -m pytest -n 4
+  - pip=26.2.2
+  - pip:
+      - cellpose==4.2.1.1  # pip only; conda-forge stops at 4.1.1, which has no cpsam_v2
+      - imagecodecs==2026.11.11  # reads packed 12-bit and compressed TIFF files
+      - streamlit-image-coordinates==0.4.1  # clicks on a picture in the app, for the line profile
+      - mrc==0.4.0  # needed by big-fish; pip only, conda-forge stops at 0.3.1, which cannot write files with numpy 2
+      - big-fish @ git+https://github.com/JeffLeeLab/big-fish.git@v0.6.2.post1  # lab fork with fixes for the current numpy, scikit-image and matplotlib
+      # pip runs from the folder holding this file, so the repository root is two levels up.
+      - -e ../..

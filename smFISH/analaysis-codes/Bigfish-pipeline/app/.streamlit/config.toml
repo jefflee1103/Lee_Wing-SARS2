@@ -1,0 +1,100 @@
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+# The app runs on the user's own computer: hide Deploy and developer options while keeping the theme switch.
+[client]
+toolbarMode = "viewer"
+
+[theme]
+font = "Inter, sans-serif"
+codeFont = "monospace"
+baseFontSize = 14
+headingFontSizes = ["28px", "20px", "16px", "14px"]
+headingFontWeights = [600, 600, 600, 600]
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1.5rem"
+paddingBottom = "2rem"
+
+[theme.sidebar]
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+
+[theme.light]
+primaryColor = "#bb5a38"
+backgroundColor = "#f4f3ed"
+secondaryBackgroundColor = "#ecebe3"
+textColor = "#3d3a2a"
+linkColor = "#9e4628"
+borderColor = "#d3d2ca"
+codeBackgroundColor = "#ecebe4"
+codeTextColor = "#3d3a2a"
+dataframeHeaderBackgroundColor = "#e6e4da"
+dataframeHeaderTextColor = "#3d3a2a"
+dataframeBorderColor = "#d3d2ca"
+# Notes, confirmations and warnings in the slate, teal and amber of the chart colours.
+blueBackgroundColor = "#e3e7e7"
+blueTextColor = "#3b4f63"
+greenBackgroundColor = "#dfeae4"
+greenTextColor = "#22574f"
+yellowBackgroundColor = "#f3e7cc"
+yellowTextColor = "#73480d"
+chartCategoricalColors = ["#bb5a38", "#2a7b76", "#c4842d", "#4f657a", "#7e5478", "#657a43", "#c96f5b"]
+
+[theme.light.sidebar]
+backgroundColor = "#e8e7dd"
+secondaryBackgroundColor = "#f4f3ed"
+textColor = "#3d3a2a"
+linkColor = "#9e4628"
+borderColor = "#d3d2ca"
+codeBackgroundColor = "#dfddd2"
+codeTextColor = "#3d3a2a"
+primaryColor = "#bb5a38"
+
+[theme.dark]
+primaryColor = "#c96240"
+backgroundColor = "#181715"
+secondaryBackgroundColor = "#22201d"
+textColor = "#ebe9e1"
+linkColor = "#e38c6e"
+borderColor = "#38352f"
+codeBackgroundColor = "#262420"
+codeTextColor = "#ebe9e1"
+dataframeHeaderBackgroundColor = "#272521"
+dataframeHeaderTextColor = "#ebe9e1"
+dataframeBorderColor = "#38352f"
+blueBackgroundColor = "#1f272e"
+blueTextColor = "#a8c0d6"
+greenBackgroundColor = "#1a2a27"
+greenTextColor = "#8fd0c6"
+yellowBackgroundColor = "#2e2616"
+yellowTextColor = "#e8c078"
+chartCategoricalColors = ["#d97757", "#4db6ac", "#e0a44f", "#7a99b8", "#b383ad", "#91ad63", "#e38c78"]
+
+[theme.dark.sidebar]
+backgroundColor = "#1e1d1a"
+secondaryBackgroundColor = "#292723"
+textColor = "#ebe9e1"
+linkColor = "#e38c6e"
+borderColor = "#38352f"
+codeBackgroundColor = "#292723"
+codeTextColor = "#ebe9e1"
+primaryColor = "#c96240"
+
+# Inter is a variable font: one file covers every weight from 100 to 900.
+[[theme.fontFaces]]
+url = "app/static/Inter/InterVariable.woff2"
+family = "Inter"
+style = "normal"
+weight = "100 900"
+
+[[theme.fontFaces]]
+url = "app/static/Inter/InterVariable-Italic.woff2"
+family = "Inter"
+style = "italic"
+weight = "100 900"
